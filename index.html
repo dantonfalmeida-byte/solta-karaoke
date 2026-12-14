@@ -9,11 +9,93 @@
 <section><h2>Escolha sua música</h2><input type="search" id="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista"><nav id="tabs"></nav><div id="list"></div><footer><a id="more" target="_blank" rel="noopener">Buscar mais no YouTube ↗</a></footer></section></main>
 <script>
 const $=id=>document.getElementById(id),catalog=[
-['spEN6Gl9zd4','Borboletas','Victor & Leo'],['tfhwXKd1W_o','Evidências','Chitãozinho & Xororó'],['Cgr4bMedc9M','Anunciação','Alceu Valença'],['qbCUViw6-5I','Cheia de Manias','Raça Negra'],['lF7qhUWyyaQ','Xote dos Milagres','Falamansa'],['7v29m7-xtwM','Tempo Perdido','Legião Urbana'],['xXLIX_67fEw','Tá Escrito','Grupo Revelação'],['FxJAMqoImn0','Dormi na Praça','Bruno & Marrone'],['oarz3bb5eq0','A Volta da Asa Branca','Luiz Gonzaga'],['yP4CPEndRK0','Amei Te Ver','Tiago Iorc'],['Es4sjteNKpw','Meu Abrigo','Melim'],['sPMA1tqWuf4','Perfect','Ed Sheeran'],['_uORhCSX2f8','Someone Like You','Adele'],['O-TXpnoU4sI','Eu Sei de Cor / Infiel + 2','Marília Mendonça']];
+['spEN6Gl9zd4','Borboletas','Victor & Leo'],['tfhwXKd1W_o','Evidências','Chitãozinho & Xororó'],['Cgr4bMedc9M','Anunciação','Alceu Valença'],['qbCUViw6-5I','Cheia de Manias','Raça Negra'],['lF7qhUWyyaQ','Xote dos Milagres','Falamansa'],['7v29m7-xtwM','Tempo Perdido','Legião Urbana'],['xXLIX_67fEw','Tá Escrito','Grupo Revelação'],['FxJAMqoImn0','Dormi na Praça','Bruno & Marrone'],['oarz3bb5eq0','A Volta da Asa Branca','Luiz Gonzaga'],['yP4CPEndRK0','Amei Te Ver','Tiago Iorc'],['Es4sjteNKpw','Meu Abrigo','Melim'],['sPMA1tqWuf4','Perfect','Ed Sheeran'],['_uORhCSX2f8','Someone Like You','Adele'],['O-TXpnoU4sI','Eu Sei de Cor / Infiel + 2','Marília Mendonça'],
+["dwm11D0Ayqk","Rindo à Toa","Falamansa"],
+["5xs_7oHNAkw","Canteiros","Fagner"],
+["BEJx1TTqctk","Frevo Mulher","Zé Ramalho"],
+["kyLIabrj3Zg","Chão de Giz","Zé Ramalho"],
+["k6rBnO_YNFc","Admirável Gado Novo","Zé Ramalho"],
+["MA20meNnXbM","La Belle de Jour","Alceu Valença"],
+["NPSfyeluTvw","Morena Tropicana","Alceu Valença"],
+["S9GVUoA4Rb0","Meu Vaqueiro Meu Peão","Mastruz com Leite"],
+["Sg7KI106q88","Saga de um Vaqueiro","Mastruz com Leite"],
+["sbEMog7H_rk","Toma Conta de Mim","Limão com Mel"],
+["PWPz6BH3ASQ","Anjo Querubim","Limão com Mel"],
+["td0Ef7VAuXc","Me Usa","Banda Magníficos"],
+["lWmWNHuMUgo","Cobaia","Lauana Prado"],
+["vL5ZZEvYWnA","De Quem É a Culpa","Marília Mendonça"],
+["ydishYbo28U","Todo Mundo Vai Sofrer","Marília Mendonça"],
+["b9xIPk5OOSo","Supera","Marília Mendonça"],
+["RlrZVj4lnEw","Graveto","Marília Mendonça"],
+["AbrHOFCLGwM","Fio de Cabelo","Chitãozinho & Xororó"],
+["-CCmYd8-MEg","Pense em Mim","Leandro & Leonardo"],
+["1l0CxyIL85g","Entre Tapas e Beijos","Leandro & Leonardo"],
+["k2LCdCbyhPw","Propaganda","Jorge & Mateus"],
+["L8UsuNWYu1k","Amo Noite e Dia","Jorge & Mateus"],
+["KpJ0jzIX_lQ","Sosseguei","Jorge & Mateus"],
+["kCGumdU5HPE","Apelido Carinhoso","Gusttavo Lima"],
+["sNBz2PlPsDo","Balada","Gusttavo Lima"],
+["ScrtC_Sd-Qw","Meteoro","Luan Santana"],
+["2Q9d2w3IJAk","Ai Se Eu Te Pego","Michel Teló"],
+["gF73KklLX6M","Quando a Chuva Passar","Ivete Sangalo"],
+["5GjxD9-t_0I","Sorte Grande","Ivete Sangalo"],
+["eQELCVcXc9k","Meu Erro","Os Paralamas do Sucesso"],
+["_sZEoskpSOc","Lanterna dos Afogados","Os Paralamas do Sucesso"],
+["Jxes_atDdjQ","Pais e Filhos","Legião Urbana"],
+["8WsDtx_oEEA","Eduardo e Mônica","Legião Urbana"],
+["vSzx_CYqlCo","Pro Dia Nascer Feliz","Barão Vermelho"],
+["j3ddfgRtBCY","Exagerado","Cazuza"],
+["UAm6Cp4zhkk","Codinome Beija-Flor","Cazuza"],
+["aFdDjn3fcLI","Equalize","Pitty"],
+["fkMIxQ49DsU","Na Sua Estante","Pitty"],
+["J4q7vD5X8lQ","Vou Deixar","Skank"],
+["920HGv3vVjM","Só os Loucos Sabem","Charlie Brown Jr."],
+["d_sQIBh01GQ","Anna Júlia","Los Hermanos"],
+["7RgPKAsra8E","O Segundo Sol","Cássia Eller"],
+["DAIg4rdJWKA","Velha Infância","Tribalistas"],
+["8E_fElguctM","Já Sei Namorar","Tribalistas"],
+["RjkzmV-Khqk","Sozinho","Caetano Veloso"],
+["uQ3QFX5XQ18","Oceano","Djavan"],
+["gEWJ-g6GX1w","Flor de Lis","Djavan"],
+["f0zT_JwTYt4","Como Nossos Pais","Elis Regina"],
+["iwYBlcceEPg","Trem-Bala","Ana Vilela"],
+["j6x3XJk9oW4","Dona de Mim","IZA"],
+["YjnqVWORWFI","Aquarela","Toquinho"],
+["cPwdxqWRHR0","Depois","Marisa Monte"],
+["4INu38-Eg2s","Ainda Bem","Marisa Monte"],
+["wILoQyKYxiU","Não Quero Dinheiro","Tim Maia"],
+["Xa6jihxiZOM","Gostava Tanto de Você","Tim Maia"],
+["MGAn1Tby0fs","Azul da Cor do Mar","Tim Maia"],
+["jblHjTHuw8Y","Deixa Acontecer","Grupo Revelação"],
+["PMHryQiHZNE","Coração Radiante","Grupo Revelação"],
+["pt1fud1gaTA","Depois do Prazer","Só Pra Contrariar"],
+["pq81S3fqv8w","Essa Tal Liberdade","Só Pra Contrariar"],
+["4bouC3XCZj4","É Tarde Demais","Raça Negra"],
+["b94d7Z-qKd0","Me Apaixonei Pela Pessoa Errada","Exaltasamba"],
+["UZXjXXAH_Zs","Livre Pra Voar","Exaltasamba"],
+["q7BJsiRTs64","Pé na Areia","Diogo Nogueira"],
+["hC_zmWZZ8_4","Deixa a Vida Me Levar","Zeca Pagodinho"],
+["EfTzWbIN0_M","Burguesinha","Seu Jorge"],
+["39T8g4Ey6NQ","Amiga da Minha Mulher","Seu Jorge"],
+["_nHT_k9Rswc","Shallow","Lady Gaga & Bradley Cooper"],
+["LOd3u6FtkAk","Rolling in the Deep","Adele"],
+["FTVvjIExtAU","Hello","Adele"],
+["fO4wsNsXtDg","Flowers","Miley Cyrus"],
+["VQxLvR_P75o","Viva La Vida","Coldplay"],
+["XZN3DaxqFuQ","Yellow","Coldplay"],
+["rIA_K-6BdS4","The Scientist","Coldplay"],
+["NxilU56kPu0","I Want It That Way","Backstreet Boys"],
+["WHayJZ3eMcE","Dancing Queen","ABBA"],
+["FsUa8P-L2Ag","I Will Survive","Gloria Gaynor"],
+["9Lxm0iSnKNc","Bohemian Rhapsody","Queen"],
+["y_IIuMX0rHA","I Want to Break Free","Queen"],
+["cdgU8YmD3Kc","My Heart Will Go On","Céline Dion"],
+["9sVKwwSvvLw","Always Remember Us This Way","Lady Gaga"],
+["o71_MatpYV0","Shape of You","Ed Sheeran"]];
 let fav=[],queue=[],extra=[],mode=0,current=catalog[0];
 try{[fav,queue,extra]=JSON.parse(localStorage.soltaV1)}catch{}
 function save(){try{localStorage.soltaV1=JSON.stringify([fav,queue,extra])}catch{$('msg').textContent='Dados disponíveis apenas nesta sessão.'}}
-const all=()=>extra.concat(catalog),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const all=()=>extra.concat(catalog.filter(s=>!extra.some(x=>x[0]===s[0]))),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function button(label,fn,cls='',title=label){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;b.title=title;b.setAttribute('aria-label',title);return b}
 function play(s,start=true){
 current=s;let [id,name,artist]=s;$('song').textContent=name;$('artist').textContent=artist;$('yt').href='https://www.youtube.com/watch?v='+id;
@@ -21,7 +103,7 @@ let el=button('Cantar agora',()=>play(s));el.id='start';el.insertAdjacentHTML('a
 if(start){queue=queue.filter(x=>x!==id);save();el=document.createElement('iframe');el.title=name;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';el.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';$('stage').scrollIntoView({block:'nearest'})}
 $('stage').replaceChildren(el);draw()}
 function draw(){
-$('tabs').replaceChildren(...['Músicas','Favoritas','Fila ('+queue.length+')'].map((t,i)=>button(t,()=>{mode=i;$('search').value='';draw()},mode===i?'hot':'')));
+$('tabs').replaceChildren(...[`Músicas (${all().length})`,'Favoritas','Fila ('+queue.length+')'].map((t,i)=>button(t,()=>{mode=i;$('search').value='';draw()},mode===i?'hot':'')));
 let q=$('search').value.trim(),items=all();if(mode===1)items=items.filter(s=>fav.includes(s[0]));if(mode===2)items=queue.map(id=>items.find(s=>s[0]===id)).filter(Boolean);
 $('more').href='https://www.youtube.com/results?search_query='+encodeURIComponent(q+' karaokê sem voz com letra');
 let list=$('list');list.replaceChildren();
