@@ -6,7 +6,7 @@
 <main><section><div id="stage"></div><span class="tag">NO PALCO</span><h1 id="song"></h1><p id="artist"></p><div class="line"><button class="hot" id="next">Próxima ⏭</button><button id="mix">Sortear</button><a id="yt" target="_blank" rel="noopener">YouTube ↗</a></div>
 <p id="msg" role="status"></p><details><summary>Adicionar vídeo do YouTube</summary><form><input required id="url" type="url" placeholder="Cole o link do karaokê" aria-label="Link do vídeo"><input required maxlength="90" id="nameInput" placeholder="Nome da música" aria-label="Nome da música"><button class="hot">Adicionar e cantar</button></form></details>
 <p>Se o vídeo não carregar, toque em YouTube ↗. Arquivos HTML abertos diretamente no aparelho podem ter o player bloqueado.</p></section>
-<section><h2>Escolha sua música</h2><input type="search" id="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista"><nav id="tabs"></nav><div id="list"></div><footer><a id="more" target="_blank" rel="noopener">Buscar mais no YouTube ↗</a></footer></section></main>
+<section><h2>Escolha sua música</h2><input type="search" id="search" maxlength="110" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista"><nav id="tabs"></nav><div id="online" hidden><button id="find">Buscar versões online</button><p id="feedback" role="status" style="margin:10px 0"></p><div id="results"></div></div><div id="list"></div><footer><p>Sem resultados locais, a busca consulta o YouTube automaticamente. Ao cantar ou colocar na fila, a música fica salva neste navegador.</p><a id="more" target="_blank" rel="noopener">Buscar mais no YouTube ↗</a></footer></section></main>
 <script>
 const $=id=>document.getElementById(id),catalog=[
 ['spEN6Gl9zd4','Borboletas','Victor & Leo'],['tfhwXKd1W_o','Evidências','Chitãozinho & Xororó'],['Cgr4bMedc9M','Anunciação','Alceu Valença'],['qbCUViw6-5I','Cheia de Manias','Raça Negra'],['lF7qhUWyyaQ','Xote dos Milagres','Falamansa'],['7v29m7-xtwM','Tempo Perdido','Legião Urbana'],['xXLIX_67fEw','Tá Escrito','Grupo Revelação'],['FxJAMqoImn0','Dormi na Praça','Bruno & Marrone'],['oarz3bb5eq0','A Volta da Asa Branca','Luiz Gonzaga'],['yP4CPEndRK0','Amei Te Ver','Tiago Iorc'],['Es4sjteNKpw','Meu Abrigo','Melim'],['sPMA1tqWuf4','Perfect','Ed Sheeran'],['_uORhCSX2f8','Someone Like You','Adele'],['O-TXpnoU4sI','Eu Sei de Cor / Infiel + 2','Marília Mendonça'],
@@ -112,7 +112,49 @@ let row=document.createElement('div');row.className='row';let pick=button('',()=
 let disc=document.createElement('i'),span=document.createElement('span'),sm=document.createElement('small');disc.style.setProperty('--c',['#ccff65','#ff8aab','#b38aff','#74dcff'][i%4]);span.textContent=n;sm.textContent=a;span.append(sm);pick.append(disc,span);
 let heart=fav.includes(id),queued=queue.includes(id);
 row.append(pick,button(heart?'♥':'♡',()=>{fav=heart?fav.filter(x=>x!==id):[id,...fav];save();draw()},heart?'liked':'',heart?'Remover das favoritas':'Favoritar'),button(queued?'−':'+',()=>{queue=queued?queue.filter(x=>x!==id):[...queue,id];save();draw()},'',queued?'Retirar da fila':'Adicionar à fila'));list.append(row)});
-if(!list.children.length)list.textContent=q?'Nenhum resultado. Tente buscar no YouTube.':mode===1?'Toque no coração para salvar músicas.':'Use + para montar a fila.'}
+syncSearch(q,list.children.length);updateQueueButtons();
+if(!list.children.length&&(!q||mode!==0))list.textContent=q?'Nenhum resultado. Tente buscar no YouTube.':mode===1?'Toque no coração para salvar músicas.':'Use + para montar a fila.'}
+
+let previous='',timer,controller;
+const cache=new Map();
+function syncSearch(q,count){
+const key=mode+'|'+q;
+if(key===previous)return;previous=key;
+clearTimeout(timer);controller?.abort();
+$('online').hidden=mode!==0||q.length<2;
+$('feedback').textContent='';$('results').replaceChildren();$('find').hidden=false;
+if($('online').hidden)return;
+if(q.length>110){$('feedback').textContent='Digite até 110 caracteres.';$('find').hidden=true;return}
+if(!count&&q.length>=3){$('feedback').textContent='Buscando karaokês online…';timer=setTimeout(()=>lookup(q),650)}
+}
+async function lookup(q){
+clearTimeout(timer);if(q.length<2||q.length>110)return;
+controller?.abort();const c=controller=new AbortController();
+$('find').hidden=true;$('results').replaceChildren();$('feedback').textContent='Buscando karaokês online…';
+const limit=setTimeout(()=>c.abort(),14000);
+try{
+let hits=cache.get(q);
+if(!hits){
+const res=await fetch('https://solta-busca-karaoke.dantonfalmeida.workers.dev/?q='+encodeURIComponent(q),{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+if(!res.ok)throw Error();
+hits=await res.json();if(hits.length)cache.set(q,hits)}
+if(controller!==c||q!==$('search').value.trim()||mode!==0)return;
+$('feedback').textContent=hits.length?'Karaokês do YouTube · Toque para cantar':'Nenhuma versão encontrada. Tente o título e o artista.';
+for(const [id,n,a] of hits){
+if(!/^[\w-]{11}$/.test(id))continue;
+let row=document.createElement('div');row.className='row';
+function remember(){let s=all().find(x=>x[0]===id);if(!s){s=[id,n,a];extra.unshift(s);save()}return s}
+let pick=button('',()=>play(remember()),'pick','Cantar '+n);
+let title=document.createElement('span'),sub=document.createElement('small');title.textContent='▶ '+n;sub.textContent=a;title.append(sub);pick.append(title);
+let add=button('+',()=>{remember();queue=queue.includes(id)?queue.filter(x=>x!==id):[...queue,id];save();draw()},'','Adicionar à fila');
+add.dataset.video=id;row.append(pick,add);$('results').append(row)}
+updateQueueButtons()
+}catch{if(controller===c&&q===$('search').value.trim()&&mode===0){$('feedback').textContent='Busca indisponível. Tente de novo ou use o link do YouTube abaixo.';$('find').hidden=false}}
+finally{clearTimeout(limit)}
+}
+function updateQueueButtons(){for(let b of $('results').querySelectorAll('[data-video]')){let on=queue.includes(b.dataset.video);b.textContent=on?'−':'+';b.title=on?'Retirar da fila':'Adicionar à fila';b.setAttribute('aria-label',b.title)}}
+$('find').onclick=()=>lookup($('search').value.trim());
+$('search').onkeydown=e=>{if(e.key==='Enter'&&mode===0){e.preventDefault();lookup(e.target.value.trim())}};
 $('search').oninput=draw;
 $('next').onclick=()=>{let songs=all();play(songs.find(s=>s[0]===queue[0])||songs[(songs.findIndex(s=>s[0]===current[0])+1)%songs.length])};
 $('mix').onclick=()=>{let pool=all().filter(s=>s[0]!==current[0]);play(pool[Math.floor(Math.random()*pool.length)])};
